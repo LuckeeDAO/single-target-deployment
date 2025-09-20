@@ -1,0 +1,42 @@
+[package]
+name = "single-target-deployment"
+version = "0.1.0"
+edition = "2021"
+authors = ["Luckee DAO Team"]
+description = "单目标决策部署配置：基于NFT的小规模等权投票部署工具"
+license = "MIT"
+repository = "https://github.com/luckee-dao/single-target-deployment"
+homepage = "https://luckee-dao.com"
+keywords = ["cosmwasm", "lottery", "voting", "dao", "single-target"]
+categories = ["cryptography", "finance"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+library = []
+default = []
+
+[dependencies]
+cosmwasm-std = "1.5"
+cosmwasm-schema = "1.5"
+cw-storage-plus = "1.1"
+serde = { version = "1.0", default-features = false, features = ["derive"] }
+getrandom = { version = "0.2", features = ["js"] }
+schemars = "0.8"
+thiserror = "1.0"
+sha2 = "0.10"
+
+# 外部依赖
+decision-nft-factory = { git = "https://github.com/luckee-dao/decision-nft-factory.git", branch = "main" }
+shared-interfaces = { git = "https://github.com/luckee-dao/shared-interfaces.git", branch = "main" }
+reward-types = { git = "https://github.com/luckee-dao/reward-types.git", branch = "main" }
+reward-nft-factory = { git = "https://github.com/luckee-dao/reward-nft-factory.git", branch = "main" }
+
+[dev-dependencies]
+cosmwasm-schema = "1.5"
+cw-multi-test = "0.16"
+
+[[bin]]
+name = "schema"
+path = "schema.rs"
